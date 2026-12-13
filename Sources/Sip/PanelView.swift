@@ -7,10 +7,11 @@ struct PanelView: View {
     var onLater: () -> Void
     var onUndo: () -> Void
     var onQuit: () -> Void
+    var onGotIt: () -> Void = {}
 
     private var mood: Mood {
         if model.isDue { return model.kind == .morning ? .morning : .excited }
-        if model.cheering { return .happy }
+        if model.cheering || model.welcoming { return .happy }
         return .calm
     }
 
@@ -29,11 +30,20 @@ struct PanelView: View {
                 Text(subline)
                     .font(.system(size: 12, weight: .medium, design: .rounded))
                     .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)   // wrap instead of cutting off
+                    .padding(.horizontal, 20)
             }
             .padding(.top, 2)
 
-            DropsRow(count: model.sipsToday, goal: Hydration.goal)
-                .padding(.top, 10)
+            if model.welcoming {
+                WelcomeLogin(model: model)
+                    .padding(.top, 14)
+                    .padding(.horizontal, 16)
+            } else {
+                DropsRow(count: model.sipsToday, goal: Hydration.goal)
+                    .padding(.top, 10)
+            }
 
             // Live count-up since the last "I drank". Hidden before the first sip of the day.
             TimelineView(.periodic(from: .now, by: 5)) { context in
@@ -47,6 +57,9 @@ struct PanelView: View {
             }
 
             HStack(spacing: 8) {
+                if model.welcoming {
+                    Button("Got it", action: onGotIt).buttonStyle(PillStyle(primary: true))
+                } else {
                 if model.isDue {
                     Button("Later", action: onLater).buttonStyle(PillStyle(primary: false))
                 } else if model.canUndo {
@@ -59,6 +72,7 @@ struct PanelView: View {
                     Label("I drank", systemImage: "drop.fill")
                 }
                 .buttonStyle(PillStyle(primary: true))
+                }
             }
             .padding(.top, 14)
             .padding(.horizontal, 16)
@@ -87,7 +101,9 @@ struct PanelView: View {
                 Spacer()
                 Menu {
                     Picker("Remind me every", selection: $model.intervalMinutes) {
-                        ForEach(Hydration.intervals, id: \.self) { Text("\($0) minutes").tag($0) }
+                        ForEach(Hydration.intervals, id: \.self) { m in
+                            Text(m == Hydration.defaultInterval ? "\(m) minutes (recommended)" : "\(m) minutes").tag(m)
+                        }
                     }
                     .pickerStyle(.inline)
                     Picker("Quiet hours", selection: $model.quietPreset) {
@@ -115,6 +131,7 @@ struct PanelView: View {
     }
 
     private var headline: String {
+        if model.welcoming { return "Hi, I'm your bottle!" }
         switch mood {
         case .excited: return "Take a sip!"
         case .morning: return "Good morning!"
@@ -124,6 +141,7 @@ struct PanelView: View {
     }
 
     private var subline: String {
+        if model.welcoming { return "I'll wiggle when it's time to drink." }
         switch mood {
         case .excited: return "Your bottle misses you."
         case .morning: return "Start the day with a glass of water."
@@ -132,6 +150,33 @@ struct PanelView: View {
             if model.isQuiet(Date()) { return "Quiet hours until \(model.quietEndsLabel)" }
             return "Next sip in \(model.minutesLeft) min"
         }
+    }
+}
+
+/// The welcome's one setting: start with the Mac, so the bottle is still there tomorrow.
+struct WelcomeLogin: View {
+    @ObservedObject var model: Hydration
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "power")
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(Color(hex: 0x1E88E5))
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Open at login")
+                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                Text("Even after restarts")
+                    .font(.system(size: 10.5, weight: .medium, design: .rounded))
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 4)
+            Toggle("Open at login", isOn: $model.openAtLogin)
+                .labelsHidden()
+                .toggleStyle(BlueSwitch())
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 9)
+        .background(RoundedRectangle(cornerRadius: 12).fill(Color.primary.opacity(0.06)))
     }
 }
 
@@ -153,6 +198,33 @@ struct DropsRow: View {
                     .foregroundStyle(Color(hex: 0x29B6F6))
             }
         }
+    }
+}
+
+/// A switch drawn in the app's blue. The system switch turns grey whenever the panel isn't focused,
+/// and the panel never takes focus on its own, so an "on" switch would look off.
+struct BlueSwitch: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        let on = configuration.isOn
+        Capsule()
+            .fill(on ? AnyShapeStyle(LinearGradient(colors: [Color(hex: 0x4FC3F7), Color(hex: 0x1E88E5)],
+                                                     startPoint: .top, endPoint: .bottom))
+                     : AnyShapeStyle(Color.primary.opacity(0.18)))
+            .frame(width: 38, height: 22)
+            .overlay(alignment: on ? .trailing : .leading) {
+                Circle()
+                    .fill(.white)
+                    .shadow(color: .black.opacity(0.25), radius: 1, y: 0.5)
+                    .padding(2)
+            }
+            .animation(.spring(duration: 0.25), value: on)
+            .contentShape(Capsule())
+            .onTapGesture { configuration.isOn.toggle() }
+            .accessibilityElement()
+            .accessibilityLabel("Open at login")
+            .accessibilityValue(on ? "On" : "Off")
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { configuration.isOn.toggle() }
     }
 }
 

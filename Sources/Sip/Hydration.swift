@@ -15,6 +15,9 @@ let sipLog = Logger(subsystem: "com.tornike.sip", category: "reminders")
 final class Hydration: ObservableObject {
     static let goal = 8
     static let intervals = [20, 30, 45, 60, 90]
+    /// About 2.2 to 3 liters a day from drinks (National Academies), spread over ~16 waking hours,
+    /// is 70 to 95 ml every 30 minutes: a few sips each time. Used until you pick another interval.
+    static let defaultInterval = 30
     static let snoozeMinutes = 10
     /// No keyboard or mouse input for this long counts as away.
     static let idleLimit: TimeInterval = 5 * 60
@@ -31,6 +34,8 @@ final class Hydration: ObservableObject {
     @Published private(set) var isDue = false
     @Published private(set) var kind = ReminderKind.regular
     @Published private(set) var cheering = false
+    /// The first-launch hello: shown once, until the panel is dismissed.
+    @Published private(set) var welcoming = false
     @Published private(set) var canUndo = false
     @Published private(set) var sipsToday = 0
     @Published private(set) var nextDue = Date()
@@ -80,7 +85,7 @@ final class Hydration: ObservableObject {
 
     init() {
         let saved = defaults.integer(forKey: "interval")
-        let interval = saved > 0 ? saved : 45
+        let interval = saved > 0 ? saved : Self.defaultInterval
         intervalMinutes = interval
         soundOn = defaults.object(forKey: "sound") as? Bool ?? true
         quietPreset = defaults.object(forKey: "quiet") as? Int ?? 2
@@ -262,6 +267,24 @@ final class Hydration: ObservableObject {
 
     func endCheer() { cheering = false }
 
+    /// First launch on this Mac: say hello and turn on Open at login, but only when the app runs from a
+    /// real install. Opened straight from the disk image (or a translocated copy), the login item would
+    /// point at a path that disappears, so the switch starts off there.
+    /// Anyone with saved settings from an earlier version counts as already welcomed.
+    func welcomeIfFirstLaunch(force: Bool = false) -> Bool {
+        let seen = defaults.bool(forKey: "welcomed") || defaults.object(forKey: "day") != nil
+        guard force || !seen else { return false }
+        defaults.set(true, forKey: "welcomed")
+        let path = Bundle.main.bundlePath
+        let installed = !path.hasPrefix("/Volumes/") && !path.contains("/AppTranslocation/")
+        if installed && !openAtLogin { openAtLogin = true }
+        sipLog.notice("welcome shown, open at login \(self.openAtLogin ? "on" : "off", privacy: .public)")
+        welcoming = true
+        return true
+    }
+
+    func endWelcome() { welcoming = false }
+
     var minutesLeft: Int {
         max(0, Int((nextDue.timeIntervalSinceNow / 60).rounded(.up)))
     }
@@ -281,7 +304,8 @@ final class Hydration: ObservableObject {
 
     /// For `--snapshots` only: put the model in a given state without waiting.
     func preview(due: Bool, kind: ReminderKind = .regular, cheering: Bool, canUndo: Bool = false, sips: Int,
-                 lastSipAgo: TimeInterval? = nil) {
+                 lastSipAgo: TimeInterval? = nil, welcoming: Bool = false) {
+        self.welcoming = welcoming
         lastSip = lastSipAgo.map { Date().addingTimeInterval(-$0) }
         isDue = due
         self.kind = kind

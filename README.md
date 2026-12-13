@@ -8,7 +8,7 @@ A free water reminder that lives in your Mac's menu bar. A cartoon water bottle 
 
 ## What it does
 
-- Reminds you every 20 to 90 minutes, 45 by default, with a sound you can turn off.
+- Reminds you every 20 to 90 minutes, 30 by default, with a sound you can turn off.
 - Stays quiet while your Mac is locked, asleep or idle, and during quiet hours.
 - Says good morning the first time you're back at your Mac after a night away.
 - Counts your sips for the day, with Undo and a "last sip" timer.

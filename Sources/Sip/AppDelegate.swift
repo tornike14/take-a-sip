@@ -27,11 +27,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             onDrank: { [weak self] in self?.drank() },
             onLater: { [weak self] in self?.later() },
             onUndo: { [weak self] in self?.undo() },
-            onQuit: { NSApp.terminate(nil) }
+            onQuit: { NSApp.terminate(nil) },
+            onGotIt: { [weak self] in self?.panel.hide() }
         )
         panel = SipPanel(content: view)
         panel.closesOnOutsideClick = { [weak self] in !(self?.model.isDue ?? false) }
-        panel.onHide = { [weak self] in self?.model.endCheer() }
+        panel.onHide = { [weak self] in
+            self?.model.endCheer()
+            self?.model.endWelcome()
+        }
 
         model.onDue = { [weak self] in self?.remind() }
         // For trying it out: `--remind-now` shows a reminder right away, `--morning-now` the morning one.
@@ -39,6 +43,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.start(firstReminderIn: args.contains("--remind-now") ? 1.5 : nil,
                     morningNow: args.contains("--morning-now"))
         UpdateCheck.shared.start()
+
+        // First launch: drop the panel down so people see where the bottle lives. `--welcome-now` forces it.
+        if model.welcomeIfFirstLaunch(force: args.contains("--welcome-now")) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in self?.open() }
+        }
     }
 
     @objc private func iconClicked() {

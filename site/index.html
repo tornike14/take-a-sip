@@ -49,8 +49,8 @@
    "applicationSubCategory": "Water reminder",
    "operatingSystem": "macOS 14 Sonoma or later",
    "processorRequirements": "Apple silicon or Intel",
-   "softwareVersion": "1.2",
-   "fileSize": "2.9 MB",
+   "softwareVersion": "1.3",
+   "fileSize": "3.1 MB",
    "datePublished": "2026-12-13",
    "downloadUrl": "https://takeasip.pages.dev/download/TakeASip.dmg",
    "installUrl": "https://takeasip.pages.dev/#install",
@@ -129,7 +129,7 @@
      "name": "How often does it remind me?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Every 45 minutes by default. You can pick 20, 30, 45, 60 or 90 minutes from the menu. Later snoozes a reminder for 10 minutes."
+      "text": "Every 30 minutes by default, so each reminder is a few sips instead of a full glass. Health advice is to drink at regular intervals through the day rather than waiting until you're thirsty. You can pick 20, 30, 45, 60 or 90 minutes from the menu, and Later snoozes a reminder for 10 minutes."
      }
     },
     {
@@ -371,7 +371,7 @@
         <a class="btn" href="download/TakeASip.dmg" download>Download for Mac</a>
         <a class="more" href="#install">How to install</a>
       </div>
-      <div class="fine">Version 1.2. Free. macOS 14 or later. Apple silicon and Intel.</div>
+      <div class="fine">Version 1.3. Free. macOS 14 or later. Apple silicon and Intel.</div>
     </div>
 
     <div class="stage">
@@ -399,7 +399,7 @@
           <div class="p-drops" id="pDrops"></div>
           <div class="p-since" id="pSince"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6.6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 4.2v2.6M4.6 1h2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span></span></div>
           <div class="p-buttons" id="pButtons"></div>
-          <div class="p-foot"><span>◷&nbsp; Every 45 min</span><span>⋯</span></div>
+          <div class="p-foot"><span>◷&nbsp; Every 30 min</span><span>⋯</span></div>
         </div>
       </div>
       <div class="try" id="try">
@@ -421,7 +421,7 @@
         <div class="tile">
           <p class="eyebrow" style="color:#0071e3">Reminders</p>
           <h3>Wiggles when it's time.</h3>
-          <p>Every 20, 30, 45, 60 or 90 minutes, your pick. The bottle wiggles in the menu bar and drops a small panel. One click logs a sip.</p>
+          <p>Every 30 minutes, or 20, 45, 60 or 90, your pick. The bottle wiggles in the menu bar and drops a small panel. One click logs a sip.</p>
         </div>
         <div class="tile">
           <p class="eyebrow" style="color:#e88a00">Mornings</p>
@@ -497,7 +497,7 @@
         </details>
         <details>
           <summary>How often does it remind me?</summary>
-          <p>Every 45 minutes by default. You can pick 20, 30, 45, 60 or 90 minutes from the menu. Later snoozes a reminder for 10 minutes.</p>
+          <p>Every 30 minutes by default, so each reminder is a few sips instead of a full glass. Health advice is to drink at regular intervals through the day rather than waiting until you're thirsty. You can pick 20, 30, 45, 60 or 90 minutes from the menu, and Later snoozes a reminder for 10 minutes.</p>
         </details>
         <details>
           <summary>Does it collect any data?</summary>
@@ -703,14 +703,14 @@
   const BTN_DROP = `<svg viewBox="0 0 10 13"><path d="M5 .6C3.4 3 1.2 5.6 1.2 8.2a3.8 3.8 0 0 0 7.6 0C8.8 5.6 6.6 3 5 .6z" fill="currentColor"/></svg>`;
   const UNDO = `<svg viewBox="0 0 14 14" style="width:13px;height:13px"><path d="M5 2.5L2 5.5l3 3M2.5 5.5h6a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-  const state = { mood: "excited", sips: 3, popStart: performance.now(), open: true, canUndo: false, undo: null, nextMin: 45, lastLog: 0, sinceMin: 45 };
+  const state = { mood: "excited", sips: 3, popStart: performance.now(), open: true, canUndo: false, undo: null, nextMin: 30, lastLog: 0, sinceMin: 30 };
   const panel = $("panel"), barIcon = $("barIcon"), hint = $("hint"), desk = $("desk");
   let undoTimer;
 
   const TEXT = {
     excited: ["Take a sip!", () => "Your bottle misses you."],
     morning: ["Good morning!", () => "Start the day with a glass of water."],
-    happy: ["Nice one!", () => "Next sip in 45 min"],
+    happy: ["Nice one!", () => "Next sip in 30 min"],
     calm: ["All good", () => `Next sip in ${state.nextMin} min`],
   };
 
@@ -750,17 +750,17 @@
   function scenario(name) {
     clearTimeout(undoTimer);
     Object.assign(state, { open: true, canUndo: false, undo: null });
-    if (name === "reminder") Object.assign(state, { mood: "excited", sips: 3, sinceMin: 45 });
+    if (name === "reminder") Object.assign(state, { mood: "excited", sips: 3, sinceMin: 30 });
     if (name === "morning") Object.assign(state, { mood: "morning", sips: 0 });
-    if (name === "after") { Object.assign(state, { mood: "happy", sips: 4, sinceMin: 0, canUndo: true, undo: { mood: "excited", sips: 3, sinceMin: 45 } }); armUndo(); }
-    if (name === "between") Object.assign(state, { mood: "calm", sips: 5, nextMin: 32, sinceMin: 13 });
+    if (name === "after") { Object.assign(state, { mood: "happy", sips: 4, sinceMin: 0, canUndo: true, undo: { mood: "excited", sips: 3, sinceMin: 30 } }); armUndo(); }
+    if (name === "between") Object.assign(state, { mood: "calm", sips: 5, nextMin: 17, sinceMin: 13 });
     document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.s === name));
     pop(); render();
   }
 
   function armUndo() {
     clearTimeout(undoTimer);
-    undoTimer = setTimeout(() => { state.canUndo = false; state.mood = "calm"; state.nextMin = 45; render(); }, 6000);
+    undoTimer = setTimeout(() => { state.canUndo = false; state.mood = "calm"; state.nextMin = 30; render(); }, 6000);
   }
 
   $("pButtons").addEventListener("click", e => {

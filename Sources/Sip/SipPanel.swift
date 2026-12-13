@@ -6,11 +6,13 @@ import SwiftUI
 @MainActor
 final class SipPanel {
     private let panel: KeyablePanel
+    private var host: NSView!
     private var outsideClickMonitor: Any?
     var closesOnOutsideClick: () -> Bool = { true }
     var onHide: () -> Void = {}
 
     var isVisible: Bool { panel.isVisible }
+    var size: NSSize { panel.frame.size }
 
     init<Content: View>(content: Content) {
         panel = KeyablePanel(contentRect: .zero,
@@ -41,11 +43,21 @@ final class SipPanel {
             host.bottomAnchor.constraint(equalTo: effect.bottomAnchor),
         ])
         panel.contentView = effect
-        panel.setContentSize(host.fittingSize)
+        self.host = host
+        fitToContent()
+    }
+
+    /// Size the panel to what it shows now. It was sized once at launch, so a taller state
+    /// (the first-launch welcome) got squeezed and its text cut off.
+    func fitToContent() {
+        host.layoutSubtreeIfNeeded()
+        let fit = host.fittingSize
+        if panel.frame.size != fit { panel.setContentSize(fit) }
     }
 
     func show(below button: NSStatusBarButton) {
         guard let buttonWindow = button.window else { return }
+        fitToContent()
         let buttonFrame = buttonWindow.convertToScreen(button.convert(button.bounds, to: nil))
         let screen = buttonWindow.screen ?? NSScreen.main
         let size = panel.frame.size

@@ -61,10 +61,12 @@ enum Snapshots {
         let states: [(String, Bool, ReminderKind, Bool, Int, Double)] = [
             ("due", true, .regular, false, 3, -10), ("cheer", false, .regular, true, 4, -10),
             ("calm", false, .regular, false, 9, -10), ("morning", true, .morning, false, 0, -2.2),
+            ("welcome", false, .regular, false, 0, -10),
         ]
         for (name, due, kind, cheer, sips, popAgo) in states {
             model.preview(due: due, kind: kind, cheering: cheer, canUndo: cheer, sips: sips,
-                          lastSipAgo: name == "due" ? 45 * 60 + 20 : name == "calm" ? 23 * 60 : nil)
+                          lastSipAgo: name == "due" ? 30 * 60 + 20 : name == "calm" ? 23 * 60 : nil,
+                          welcoming: name == "welcome")
             model.popStart = Date().addingTimeInterval(popAgo)
             for scheme in [ColorScheme.light, .dark] {
                 let panel = PanelView(model: model, onDrank: {}, onLater: {}, onUndo: {}, onQuit: {})
