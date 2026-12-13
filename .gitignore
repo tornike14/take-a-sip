@@ -1,0 +1,15 @@
+# Build output
+.build/
+build/
+icon/art/
+icon/out/
+
+# The download is built by ./build.sh --dmg and published with the site, not kept in git
+site/download/*.dmg
+
+# Local tool state and scratch images
+.wrangler/
+node_modules/
+preview-*.png
+preview-*.jpg
+.DS_Store

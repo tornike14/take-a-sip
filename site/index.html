@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take a Sip: Free Water Reminder App for the Mac Menu Bar</title>
+<meta name="description" content="Take a Sip is a free water reminder for your Mac's menu bar. A cartoon bottle wiggles when it's time to drink and stays quiet when you're away.">
+<link rel="canonical" href="https://takeasip.pages.dev/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Tornike Nizharadze">
+<meta name="application-name" content="Take a Sip">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Take a Sip">
+<meta property="og:title" content="Take a Sip: a free water reminder for your Mac's menu bar">
+<meta property="og:description" content="A little water bottle in your Mac's menu bar that wiggles when it's time to drink. Free, no account, no ads.">
+<meta property="og:url" content="https://takeasip.pages.dev/">
+<meta property="og:image" content="https://takeasip.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Take a Sip: a cartoon water bottle in the Mac menu bar">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Take a Sip: a free water reminder for your Mac's menu bar">
+<meta name="twitter:description" content="A little water bottle in your Mac's menu bar that wiggles when it's time to drink. Free.">
+<meta name="twitter:image" content="https://takeasip.pages.dev/og.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="alternate" type="text/plain" href="llms.txt" title="LLM-readable summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://takeasip.pages.dev/#website",
+   "url": "https://takeasip.pages.dev/",
+   "name": "Take a Sip",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://takeasip.pages.dev/#app",
+   "name": "Take a Sip",
+   "alternateName": "Take a Sip water reminder for Mac",
+   "description": "A free water reminder for the Mac menu bar. A cartoon water bottle wiggles when it is time to drink, says good morning, stays quiet while the Mac is locked, asleep or idle, and counts your sips for the day.",
+   "applicationCategory": "HealthApplication",
+   "applicationSubCategory": "Water reminder",
+   "operatingSystem": "macOS 14 Sonoma or later",
+   "processorRequirements": "Apple silicon or Intel",
+   "softwareVersion": "1.2",
+   "fileSize": "2.9 MB",
+   "datePublished": "2026-12-13",
+   "downloadUrl": "https://takeasip.pages.dev/download/TakeASip.dmg",
+   "installUrl": "https://takeasip.pages.dev/#install",
+   "url": "https://takeasip.pages.dev/",
+   "image": "https://takeasip.pages.dev/icon-512.png",
+   "screenshot": "https://takeasip.pages.dev/og.jpg",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   },
+   "featureList": [
+    "Menu bar water reminder every 20, 30, 45, 60 or 90 minutes",
+    "Good morning reminder for the first glass of the day",
+    "No reminders while the Mac is locked, asleep or idle",
+    "Quiet hours at night",
+    "Daily sip count with undo",
+    "Timer since your last sip",
+    "No account, no ads, nothing about your sips leaves your Mac"
+   ],
+   "author": {
+    "@id": "https://takeasip.pages.dev/#maker"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://takeasip.pages.dev/#maker",
+   "name": "Tornike Nizharadze",
+   "jobTitle": "Software Engineer",
+   "image": "https://takeasip.pages.dev/tornike.jpg",
+   "url": "https://github.com/tornike14",
+   "sameAs": [
+    "https://github.com/tornike14"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://takeasip.pages.dev/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Take a Sip free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Take a Sip is free, with no account, no ads and no in-app purchases."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which Macs does it run on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Any Mac with macOS 14 Sonoma or later, on Apple silicon or Intel."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it safe to open?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Take a Sip is signed with a Developer ID and notarized by Apple, which means Apple checked it for malicious software. The first time you open it, macOS asks if you're sure because it came from the internet. Click Open."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will it remind me while my Mac is locked or asleep?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. There is no sound and no popup while your Mac is locked, asleep or idle, or during quiet hours, 11 PM to 7 AM by default. When you come back after locking or sleeping, it starts a fresh interval instead of nagging you right away."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How often does it remind me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every 45 minutes by default. You can pick 20, 30, 45, 60 or 90 minutes from the menu. Later snoozes a reminder for 10 minutes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it collect any data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Almost nothing. Once a day it checks for updates and sends an anonymous ping with a random ID, the app version, the macOS version and the chip type, so we can count how many people use it. No name, no account, no ads, and nothing about your sips. You can turn it off with Daily update check in the ⋯ menu."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does coffee count?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your call. The bottle doesn't judge. It just wiggles."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I uninstall it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Click the bottle in the menu bar, open the ⋯ menu and choose Quit Take a Sip, then drag Take a Sip from Applications to the Trash."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+  :root {
+    --ink: #1d1d1f;
+    --gray: #6e6e73;
+    --gray-2: #86868b;
+    --tile: #f5f5f7;
+    --hair: #d2d2d7;
+    --blue: #0071e3;
+    --link: #0066cc;
+    --display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #fff; color: var(--ink); font-family: var(--text); font-size: 17px; line-height: 1.47;
+         letter-spacing: -0.022em; -webkit-font-smoothing: antialiased; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+
+  /* Global nav */
+  .nav { position: sticky; top: 0; z-index: 10; height: 52px; background: rgba(255,255,255,.8);
+         backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+         border-bottom: 1px solid rgba(0,0,0,.08); }
+  .nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 8px; color: var(--ink); font-family: var(--display); font-size: 19px; font-weight: 600; letter-spacing: .011em; }
+  .brand:hover { text-decoration: none; }
+  .brand img { width: 30px; height: 30px; margin: -2px -1px -2px -4px; }
+  .nav nav { display: flex; align-items: center; gap: 24px; font-size: 12px; letter-spacing: -.01em; }
+  .nav nav a { color: var(--ink); opacity: .8; }
+  .nav nav a:hover { opacity: 1; text-decoration: none; }
+  .nav nav a.buy { opacity: 1; color: #fff; background: var(--blue); padding: 4px 11px; border-radius: 980px; }
+
+  /* Buttons */
+  .btn { display: inline-block; font-size: 17px; font-weight: 400; color: #fff; background: var(--blue); padding: 11px 21px;
+         border-radius: 980px; letter-spacing: -.022em; transition: background .2s; }
+  .btn:hover { background: #0077ed; text-decoration: none; }
+  .more::after { content: " ›"; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 88px 0 56px; }
+  .hero .app-icon { width: 112px; height: 112px; display: block; margin: 0 auto 18px; }
+  h1 { font-family: var(--display); font-size: 80px; line-height: 1.05; font-weight: 600; letter-spacing: -.015em; margin: 0; }
+  .hero .sub { font-family: var(--display); font-size: 28px; line-height: 1.14; font-weight: 400; letter-spacing: .007em; margin: 14px 0 0; }
+  .ctas { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 34px; }
+  .ctas .more { font-size: 17px; }
+  .fine { margin-top: 18px; font-size: 12px; line-height: 1.33; letter-spacing: -.01em; color: var(--gray-2); }
+
+  /* Desktop demo */
+  .stage { padding-bottom: 20px; }
+  .desk { position: relative; height: 580px; border-radius: 28px; overflow: hidden;
+          background: radial-gradient(120% 90% at 20% 0%, #cfe7ff 0%, transparent 60%),
+                      radial-gradient(100% 80% at 100% 100%, #ffd9c7 0%, transparent 55%),
+                      linear-gradient(170deg, #a9d2f5 0%, #c9def4 45%, #f3d7cb 100%); }
+  .menubar { position: absolute; top: 0; left: 0; right: 0; height: 30px; display: flex; align-items: center; justify-content: space-between;
+             padding: 0 14px; font-size: 13px; font-weight: 500; letter-spacing: 0; color: #1d1d1f;
+             background: rgba(255,255,255,.4); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); z-index: 3; }
+  .menubar .left span { margin-right: 18px; }
+  .menubar .left span:first-child { font-weight: 700; }
+  .menubar .right { display: flex; align-items: center; gap: 14px; }
+  .menubar .right svg { height: 15px; width: auto; display: block; }
+  .bar-icon { position: relative; width: 26px; height: 22px; display: grid; place-items: center; border-radius: 5px; cursor: pointer;
+              border: 0; background: transparent; padding: 0; }
+  .bar-icon.active { background: rgba(0,0,0,.12); }
+  .bar-icon svg { height: 17px !important; transform-origin: 50% 90%; }
+  .bar-icon.due svg { animation: wiggle 1.7s infinite; }
+  .bar-icon.due svg path { stroke: #1E88E5; }
+  .bar-icon.due svg .fill { fill: #4FC3F7; }
+  @keyframes wiggle {
+    0% { transform: rotate(0) } 4% { transform: rotate(16deg) } 8% { transform: rotate(-14deg) } 12% { transform: rotate(11deg) }
+    16% { transform: rotate(-8deg) } 20% { transform: rotate(5deg) } 24% { transform: rotate(-2deg) } 28%, 100% { transform: rotate(0) }
+  }
+  .hint { position: absolute; top: 40px; font-size: 12px; font-weight: 500; color: #fff; background: rgba(29,29,31,.88);
+          padding: 6px 10px; border-radius: 8px; white-space: nowrap; opacity: 0; transform: translateY(-4px); transition: .25s; pointer-events: none; z-index: 4; }
+  .hint::before { content: ""; position: absolute; top: -4px; right: 18px; width: 8px; height: 8px; background: inherit; transform: rotate(45deg); }
+  .hint.show { opacity: 1; transform: none; }
+
+  .panel { position: absolute; top: 38px; width: 260px; border-radius: 18px; z-index: 2; letter-spacing: 0;
+           background: rgba(246,246,248,.82); backdrop-filter: blur(30px) saturate(1.8); -webkit-backdrop-filter: blur(30px) saturate(1.8);
+           box-shadow: 0 18px 40px -12px rgba(0,0,0,.3), 0 0 0 .5px rgba(0,0,0,.12);
+           display: flex; flex-direction: column; align-items: center; text-align: center;
+           transition: opacity .18s ease, transform .18s ease; }
+  .panel.closed { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+  .panel .sticker { width: 160px; height: 196px; margin-top: 14px; overflow: visible; }
+  .p-head { font-family: var(--round); font-weight: 800; font-size: 24px; margin-top: 8px; }
+  .p-sub { font-family: var(--round); font-size: 12px; font-weight: 500; color: #7a7f8a; margin-top: 2px; min-height: 15px; }
+  .p-drops { display: flex; gap: 5px; margin-top: 10px; align-items: center; height: 14px; }
+  .p-drops svg { width: 10px; height: 13px; }
+  .p-drops .more-sips { font-family: var(--round); font-weight: 800; font-size: 11px; color: #29B6F6; }
+  .p-since { font-family: var(--round); font-size: 11px; font-weight: 600; color: #7a7f8a; margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+  .p-since svg { width: 11px; height: 11px; }
+  .p-since[hidden] { display: none; }
+  .p-buttons { display: flex; gap: 8px; width: 100%; padding: 14px 16px 0; }
+  .pill { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; cursor: pointer;
+          font-family: var(--round); font-weight: 700; font-size: 13px; padding: 9px 0; border-radius: 999px; transition: transform .12s; }
+  .pill:active { transform: scale(.95); }
+  .pill.primary { color: #fff; background: linear-gradient(180deg, #4FC3F7, #1E88E5); }
+  .pill.secondary { color: var(--ink); background: rgba(0,0,0,.08); }
+  .pill svg { width: 11px; height: 14px; }
+  .p-foot { width: 100%; margin-top: 14px; border-top: 1px solid rgba(0,0,0,.08); display: flex; justify-content: space-between; align-items: center;
+            padding: 9px 14px; font-family: var(--round); font-size: 11px; font-weight: 500; color: #8a8f99; }
+
+  /* Segmented control under the demo */
+  .try { display: flex; justify-content: center; margin-top: 22px; }
+  .seg { display: inline-flex; padding: 3px; border-radius: 980px; background: #e8e8ed; }
+  .chip { font-family: var(--text); font-size: 14px; font-weight: 400; letter-spacing: -.016em; border: 0; background: transparent; color: var(--ink);
+          padding: 7px 16px; border-radius: 980px; cursor: pointer; white-space: nowrap; transition: background .2s, box-shadow .2s; }
+  .chip.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+  /* Sections */
+  section { padding: 110px 0 0; }
+  .head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+  h2 { font-family: var(--display); font-size: 56px; line-height: 1.07; font-weight: 600; letter-spacing: -.005em; margin: 0; }
+  .head p { font-family: var(--display); font-size: 21px; line-height: 1.38; letter-spacing: .011em; color: var(--gray); margin: 16px 0 0; }
+
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .tile { background: var(--tile); border-radius: 28px; padding: 44px 40px 46px; }
+  .tile .eyebrow { font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+  .tile h3 { font-family: var(--display); font-size: 32px; line-height: 1.125; font-weight: 600; letter-spacing: .004em; margin: 0 0 12px; }
+  .tile p { margin: 0; color: var(--gray); }
+
+  .privacy { text-align: center; }
+  .privacy .lock { width: 44px; height: 44px; margin: 0 auto 20px; display: block; color: var(--ink); }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .step { background: var(--tile); border-radius: 28px; padding: 36px 32px 38px; }
+  .step .n { font-family: var(--display); font-size: 17px; font-weight: 600; color: var(--gray-2); margin-bottom: 10px; }
+  .step h3 { font-family: var(--display); font-size: 24px; line-height: 1.17; font-weight: 600; margin: 0 0 10px; }
+  .step p { margin: 0; color: var(--gray); }
+  .step b { color: var(--ink); font-weight: 600; }
+  .after { text-align: center; color: var(--gray); margin: 28px auto 0; max-width: 640px; }
+  .after b { color: var(--ink); font-weight: 600; }
+
+  .faq { max-width: 760px; margin: 0 auto; border-top: 1px solid var(--hair); }
+  .faq details { border-bottom: 1px solid var(--hair); }
+  .faq summary { list-style: none; cursor: pointer; padding: 22px 36px 22px 0; position: relative;
+                 font-family: var(--display); font-size: 21px; font-weight: 600; letter-spacing: .011em; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+                        font-size: 26px; font-weight: 300; color: var(--gray); transition: transform .2s; }
+  .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  .faq details p { margin: -6px 0 24px; color: var(--gray); max-width: 640px; }
+
+  .maker { display: flex; align-items: center; gap: 18px; max-width: 560px; margin: 0 auto; padding: 22px 26px;
+           background: var(--tile); border-radius: 22px; }
+  .maker img { width: 64px; height: 64px; border-radius: 50%; flex: none; object-fit: cover; }
+  .maker .who { font-family: var(--display); font-size: 19px; font-weight: 600; }
+  .maker .what { font-size: 14px; color: var(--gray); margin-top: 2px; }
+  .maker .links { font-size: 14px; margin-top: 6px; display: flex; gap: 16px; }
+  .made { padding: 0 0 90px; }
+
+  .closer { text-align: center; padding: 120px 0 90px; }
+  .closer .app-icon { width: 96px; height: 96px; display: block; margin: 0 auto 20px; }
+  .closer .btn { margin-top: 30px; }
+
+  footer { background: var(--tile); font-size: 12px; line-height: 1.33; letter-spacing: -.01em; color: var(--gray); }
+  footer .wrap { padding-top: 18px; padding-bottom: 22px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+                 border-top: 1px solid var(--hair); }
+
+  @media (max-width: 834px) {
+    h1 { font-size: 64px; }
+    .hero .sub { font-size: 24px; }
+    h2 { font-size: 44px; }
+    .tiles, .steps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .hero { padding-top: 56px; }
+    .hero .app-icon { width: 88px; height: 88px; }
+    h1 { font-size: 48px; }
+    .hero .sub { font-size: 21px; }
+    .ctas { flex-direction: column; gap: 16px; }
+    h2 { font-size: 36px; }
+    .head p { font-size: 19px; }
+    section { padding-top: 80px; }
+    .tile, .step { padding: 32px 26px 34px; }
+    .faq summary { font-size: 18px; }
+    .maker { align-items: flex-start; }
+    .tile h3 { font-size: 26px; }
+    .desk { height: 520px; border-radius: 20px; }
+    .menubar .left span:not(:first-child) { display: none; }
+    .menubar .right .opt { display: none; }
+    .nav nav a:not(.buy) { display: none; }
+    .chip { padding: 7px 9px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="icon-64.png" alt="" width="30" height="30">Take a Sip</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a class="buy" href="download/TakeASip.dmg" download>Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <img class="app-icon" src="icon-256.png" alt="Take a Sip app icon" width="112" height="112">
+      <h1>Take a sip.</h1>
+      <p class="sub">A free water reminder that lives in your Mac's menu bar.</p>
+      <div class="ctas">
+        <a class="btn" href="download/TakeASip.dmg" download>Download for Mac</a>
+        <a class="more" href="#install">How to install</a>
+      </div>
+      <div class="fine">Version 1.2. Free. macOS 14 or later. Apple silicon and Intel.</div>
+    </div>
+
+    <div class="stage">
+      <div class="desk" id="desk">
+        <div class="menubar">
+          <div class="left"><span>Finder</span><span>File</span><span>Edit</span><span>View</span><span>Go</span></div>
+          <div class="right">
+            <button class="bar-icon due" id="barIcon" aria-label="Take a Sip menu bar icon">
+              <svg viewBox="0 0 14 20" aria-hidden="true">
+                <path class="fill" d="M3.2 10.5h7.6V16a2.2 2.2 0 0 1-2.2 2.2H5.4A2.2 2.2 0 0 1 3.2 16z" fill="none"/>
+                <path d="M5.2 1.2h3.6M5.6 1.2v2.6C3.6 4.4 2.2 5.6 2.2 7.8V16a3 3 0 0 0 3 3h3.6a3 3 0 0 0 3-3V7.8c0-2.2-1.4-3.4-3.4-4V1.2" fill="none" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <svg class="opt" viewBox="0 0 20 14" aria-hidden="true"><path d="M10 12.6l2.2-2.6a3.4 3.4 0 0 0-4.4 0zM4.6 6.8a8.2 8.2 0 0 1 10.8 0l-1.6 1.9a5.8 5.8 0 0 0-7.6 0zM1.4 3.6a12.8 12.8 0 0 1 17.2 0L17 5.5a10.2 10.2 0 0 0-14 0z" fill="#1d1d1f"/></svg>
+            <svg class="opt" viewBox="0 0 28 14" aria-hidden="true"><rect x="1" y="1.5" width="22" height="11" rx="3" fill="none" stroke="#1d1d1f" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.8" y="3.3" width="15" height="7.4" rx="1.6" fill="#1d1d1f"/><path d="M24.6 5.4v3.2c.9-.3 1.4-.9 1.4-1.6s-.5-1.3-1.4-1.6z" fill="#1d1d1f" fill-opacity=".45"/></svg>
+            <span id="clock">Mon 9:41</span>
+          </div>
+        </div>
+        <div class="hint" id="hint">Click the bottle</div>
+
+        <div class="panel" id="panel">
+          <svg class="sticker" id="sticker" viewBox="0 0 160 196" aria-label="Animated cartoon water bottle"></svg>
+          <div class="p-head" id="pHead">Take a sip!</div>
+          <div class="p-sub" id="pSub">Your bottle misses you.</div>
+          <div class="p-drops" id="pDrops"></div>
+          <div class="p-since" id="pSince"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6.6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 4.2v2.6M4.6 1h2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span></span></div>
+          <div class="p-buttons" id="pButtons"></div>
+          <div class="p-foot"><span>◷&nbsp; Every 45 min</span><span>⋯</span></div>
+        </div>
+      </div>
+      <div class="try" id="try">
+        <div class="seg" role="tablist" aria-label="Try a state">
+          <button class="chip on" data-s="reminder">Reminder</button>
+          <button class="chip" data-s="morning">Morning</button>
+          <button class="chip" data-s="after">After a sip</button>
+          <button class="chip" data-s="between">All good</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="head">
+        <h2>Small. A little cute.<br>Never in the way.</h2>
+        <p>No dashboard, no streaks to manage. A bottle in your menu bar, and one click when you've had a sip.</p>
+      </div>
+      <div class="tiles">
+        <div class="tile">
+          <p class="eyebrow" style="color:#0071e3">Reminders</p>
+          <h3>Wiggles when it's time.</h3>
+          <p>Every 20, 30, 45, 60 or 90 minutes, your pick. The bottle wiggles in the menu bar and drops a small panel. One click logs a sip.</p>
+        </div>
+        <div class="tile">
+          <p class="eyebrow" style="color:#e88a00">Mornings</p>
+          <h3>Says good morning.</h3>
+          <p>The first time you open your Mac in the morning, a sun comes up behind the bottle and asks for your first glass of the day.</p>
+        </div>
+        <div class="tile">
+          <p class="eyebrow" style="color:#7d4fd6">Away</p>
+          <h3>Quiet when you're away.</h3>
+          <p>No sound or popups while your Mac is locked, asleep or idle, or during quiet hours at night. It waits until you're back.</p>
+        </div>
+        <div class="tile">
+          <p class="eyebrow" style="color:#1d9a4b">Your day</p>
+          <h3>Counts every sip.</h3>
+          <p>One drop per sip, eight a day, and a timer since your last one. Tapped it by mistake? Undo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy">
+      <div class="head" style="margin-bottom:0">
+        <svg class="lock" viewBox="0 0 44 44" aria-hidden="true"><rect x="9" y="19" width="26" height="20" rx="5" fill="currentColor"/><path d="M14.5 19v-5.5a7.5 7.5 0 0 1 15 0V19" fill="none" stroke="currentColor" stroke-width="3.2"/></svg>
+        <h2>Your sips stay on your Mac.</h2>
+        <p>No account, no ads. What happens between you and your bottle stays between you and your bottle. Once a day it checks for updates with an anonymous ping, which you can turn off.</p>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="head">
+        <h2>Installed in seconds.</h2>
+        <p>Signed and notarized by Apple, so it installs like any other Mac app.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">Step 1</div>
+          <h3>Download it.</h3>
+          <p>Click <b>Download for Mac</b> and open <b>TakeASip.dmg</b>.</p>
+        </div>
+        <div class="step">
+          <div class="n">Step 2</div>
+          <h3>Drag the bottle.</h3>
+          <p>Drop it onto the <b>Applications</b> folder in the window that opens.</p>
+        </div>
+        <div class="step">
+          <div class="n">Step 3</div>
+          <h3>Open it.</h3>
+          <p>Double-click <b>Take a Sip</b> in Applications. macOS asks once because it came from the internet. Click <b>Open</b>.</p>
+        </div>
+      </div>
+      <p class="after">Then look for the bottle at the top right of your screen. To start it with your Mac, click the bottle, then <b>⋯</b> › <b>Open at login</b>.</p>
+    </section>
+
+    <section id="faq">
+      <div class="head">
+        <h2>Questions, answered.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is Take a Sip free?</summary>
+          <p>Yes. Take a Sip is free, with no account, no ads and no in-app purchases.</p>
+        </details>
+        <details>
+          <summary>Which Macs does it run on?</summary>
+          <p>Any Mac with macOS 14 Sonoma or later, on Apple silicon or Intel.</p>
+        </details>
+        <details>
+          <summary>Is it safe to open?</summary>
+          <p>Yes. Take a Sip is signed with a Developer ID and notarized by Apple, which means Apple checked it for malicious software. The first time you open it, macOS asks if you're sure because it came from the internet. Click Open.</p>
+        </details>
+        <details>
+          <summary>Will it remind me while my Mac is locked or asleep?</summary>
+          <p>No. There is no sound and no popup while your Mac is locked, asleep or idle, or during quiet hours, 11 PM to 7 AM by default. When you come back after locking or sleeping, it starts a fresh interval instead of nagging you right away.</p>
+        </details>
+        <details>
+          <summary>How often does it remind me?</summary>
+          <p>Every 45 minutes by default. You can pick 20, 30, 45, 60 or 90 minutes from the menu. Later snoozes a reminder for 10 minutes.</p>
+        </details>
+        <details>
+          <summary>Does it collect any data?</summary>
+          <p>Almost nothing. Once a day it checks for updates and sends an anonymous ping with a random ID, the app version, the macOS version and the chip type, so we can count how many people use it. No name, no account, no ads, and nothing about your sips. You can turn it off with Daily update check in the ⋯ menu.</p>
+        </details>
+        <details>
+          <summary>Does coffee count?</summary>
+          <p>Your call. The bottle doesn't judge. It just wiggles.</p>
+        </details>
+        <details>
+          <summary>How do I uninstall it?</summary>
+          <p>Click the bottle in the menu bar, open the ⋯ menu and choose Quit Take a Sip, then drag Take a Sip from Applications to the Trash.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="closer">
+      <img class="app-icon" src="icon-256.png" alt="" width="96" height="96" loading="lazy">
+      <h2>Your bottle misses you.</h2>
+      <a class="btn" href="download/TakeASip.dmg" download>Download for Mac</a>
+      <div class="fine">Free. About 3 MB. Zero calories.</div>
+    </section>
+
+    <section class="made" aria-label="Who made Take a Sip">
+      <div class="maker">
+        <img src="tornike.jpg" alt="Tornike Nizharadze" width="64" height="64" loading="lazy">
+        <div>
+          <div class="who">Made by Tornike Nizharadze</div>
+          <div class="what">Software engineer near Philadelphia. Take a Sip is a free side project.</div>
+          <div class="links"><a href="https://github.com/tornike14" rel="author me">GitHub</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Take a Sip. A free water reminder for the Mac menu bar. Stay hydrated out there.</span>
+    <span>No account. No ads. Your sips stay on your Mac.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // ---------- The bottle: same shapes and motion math as the Mac app ----------
+  const NS = "http://www.w3.org/2000/svg";
+  const INK = "#1B2A48", BLUSH = "#FF8FA3";
+  const BODY = "M38,19.2 L38,30.4 Q12,32 12,57.6 L12,137.6 Q12,160 28,160 L72,160 Q88,160 88,137.6 L88,57.6 Q88,32 62,30.4 L62,19.2 Z";
+  const DROP = "M.5,0 Q1,.567 1,.85 Q1,1.35 .5,1.35 Q0,1.35 0,.85 Q0,.567 .5,0 Z";
+  const SPARK = "M0,-8 C1,-2 2,-1 8,0 C2,1 1,2 0,8 C-1,2 -2,1 -8,0 C-2,-1 -1,-2 0,-8Z";
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const svg = document.getElementById("sticker");
+  svg.innerHTML = `
+    <defs>
+      <clipPath id="bodyClip"><path d="${BODY}"/></clipPath>
+      <clipPath id="mouthClip"><path d="M41.5,104 L58.5,104 Q50,120 41.5,104 Z"/></clipPath>
+      <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4FCFF"/><stop offset="1" stop-color="#D6F1FF"/></linearGradient>
+      <linearGradient id="water" x1="0" y1="70" x2="0" y2="165" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4FC3F7"/><stop offset="1" stop-color="#1976D2"/></linearGradient>
+      <linearGradient id="capG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A70"/><stop offset="1" stop-color="#F4511E"/></linearGradient>
+      <linearGradient id="dropG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FC3F7"/><stop offset="1" stop-color="#1976D2"/></linearGradient>
+      <radialGradient id="sunG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFE57F"/><stop offset="1" stop-color="#FFB300"/></radialGradient>
+      <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".3"/></filter>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#FFB300" flood-opacity=".45"/></filter>
+    </defs>
+    <g id="pop">
+      <g id="sun" filter="url(#glow)"></g>
+      <g id="splash"></g>
+      <g id="bottle">
+        <g filter="url(#shadow)">
+          <path d="${BODY}" fill="#fff" stroke="#fff" stroke-width="15" stroke-linejoin="round"/>
+          <rect x="31" y="0" width="38" height="20" rx="6" fill="#fff" stroke="#fff" stroke-width="15" stroke-linejoin="round"/>
+        </g>
+        <path d="${BODY}" fill="url(#glass)"/>
+        <g clip-path="url(#bodyClip)"><g id="waterRot"><path id="waveBack" fill="#9BE4FF"/><path id="waveFront" fill="url(#water)"/></g></g>
+        <rect x="17.5" y="51.2" width="7" height="32" rx="3.5" fill="#fff" fill-opacity=".8"/>
+        <circle cx="21" cy="91.2" r="3.5" fill="#fff" fill-opacity=".8"/>
+        <g id="face"></g>
+        <path d="${BODY}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="34" y="19.2" width="32" height="6.4" rx="2" fill="#F4511E" stroke="${INK}" stroke-width="3"/>
+        <rect x="31" y="0" width="38" height="20" rx="6" fill="url(#capG)"/>
+        <path d="M38.6,4.8V15.2M46.2,4.8V15.2M53.8,4.8V15.2M61.4,4.8V15.2" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+        <rect x="31" y="0" width="38" height="20" rx="6" fill="none" stroke="${INK}" stroke-width="3"/>
+      </g>
+    </g>`;
+
+  const $ = id => document.getElementById(id);
+  const el = { pop: $("pop"), sun: $("sun"), splash: $("splash"), bottle: $("bottle"), waterRot: $("waterRot"),
+               back: $("waveBack"), front: $("waveFront"), face: $("face") };
+
+  // Sun rays, built once
+  el.sun.innerHTML = Array.from({ length: 8 }, (_, i) =>
+    `<rect class="ray" x="-3" y="-37.5" width="6" height="13" rx="3" fill="#FFB300" stroke="#fff" stroke-width="2" data-i="${i}"/>`).join("") +
+    `<circle r="22" fill="url(#sunG)" stroke="#fff" stroke-width="3.5"/>`;
+  const rays = [...el.sun.querySelectorAll(".ray")];
+
+  const CYCLE = 2.4, MCYCLE = 3.6;
+  const excitedPhase = s => Math.max(0, s - 0.35) % CYCLE;
+  const popScale = s => (s < 0 || s >= 1.6) ? 1 : 1 - 0.45 * Math.exp(-6.5 * s) * Math.cos(15 * s);
+
+  function motion(since, clock, mood) {
+    const m = { angle: 0, sx: 1, sy: 1, dy: 0, slosh: 0.25, yawning: false };
+    const sin = Math.sin, PI = Math.PI;
+    if (mood === "calm") {
+      m.dy = 3 * sin(clock * 2); m.angle = 3 * sin(clock * 1.3);
+    } else if (mood === "happy") {
+      const p = (since % 0.62) / 0.62, s = sin(PI * p);
+      m.dy = -13 * s; m.sy = 1 + .06 * s; m.sx = 1 - .04 * s; m.angle = 5 * sin(since * 10); m.slosh = .7;
+    } else if (mood === "morning") {
+      const p = Math.max(0, since - 0.35) % MCYCLE;
+      m.yawning = p < 1.3; m.slosh = .45;
+      if (p < 1.1) { const s = sin(PI / 2 * p / 1.1); m.sy = 1 + .11 * s; m.sx = 1 - .06 * s; m.angle = -4 * s; }
+      else if (p < 1.5) { const k = (p - 1.1) / .4, back = 1 - k, b = sin(PI * k);
+        m.sy = 1 + .11 * back - .07 * b; m.sx = 1 - .06 * back + .06 * b; m.angle = -4 * back; m.slosh = .9; }
+      else { const q = p - 1.5, env = Math.max(0, 1 - q / 2.1); m.angle = 6 * sin(q * 4.2) * env; m.dy = -4 * Math.abs(sin(q * 4.2)) * env; }
+    } else { // excited
+      const p = excitedPhase(since);
+      if (p < .30) { const s = sin(PI * p / .30); m.dy = -22 * s; m.sy = 1 + .08 * s; m.sx = 1 - .05 * s; m.slosh = .5; }
+      else if (p < .44) { const s = sin(PI * (p - .30) / .14); m.sy = 1 - .14 * s; m.sx = 1 + .12 * s; m.slosh = .9; }
+      else if (p < 1.5) { const k = (p - .44) / 1.06, env = Math.pow(1 - k, 1.4); m.angle = 16 * sin(k * 2 * PI * 4.5) * env; m.slosh = .4 + .8 * env; }
+      else { m.dy = -2 * sin((p - 1.5) * 5); m.slosh = .35; }
+    }
+    m.tilt = -m.angle * 1.25;
+    return m;
+  }
+
+  function wave(surface, amp, phase, wl) {
+    let d = "M-70,320";
+    for (let x = -70; x <= 172; x += 3) d += ` L${x},${(surface + amp * Math.sin(x / wl * 2 * Math.PI + phase)).toFixed(2)}`;
+    return d + " L172,320 Z";
+  }
+
+  function faceSVG(mood, yawning, blink) {
+    let s = "";
+    for (const cx of [36, 64]) {
+      if (yawning) s += `<path d="M${cx - 6},94 Q${cx},102 ${cx + 6},94" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`;
+      else if (mood === "happy") s += `<path d="M${cx - 6},99.2 Q${cx},86.4 ${cx + 6},99.2" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`;
+      else {
+        const rx = mood === "excited" ? 6 : 5.25, ry = (mood === "excited" ? 7.6 : 6.8) * (blink ? .12 : 1);
+        s += `<ellipse cx="${cx}" cy="96" rx="${rx}" ry="${ry}" fill="${INK}"/>`;
+        if (!blink) s += `<circle cx="${cx - 1.7}" cy="93.4" r="2" fill="#fff"/>`;
+      }
+    }
+    s += `<ellipse cx="24" cy="108" rx="6" ry="2.8" fill="${BLUSH}" fill-opacity=".75"/><ellipse cx="76" cy="108" rx="6" ry="2.8" fill="${BLUSH}" fill-opacity=".75"/>`;
+    if (yawning) s += `<ellipse cx="50" cy="110.4" rx="5.5" ry="6" fill="${INK}"/><ellipse cx="50" cy="114.4" rx="3.5" ry="2" fill="${BLUSH}"/>`;
+    else if (mood === "calm") s += `<path d="M43.5,105.2 Q50,113.2 56.5,105.2" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
+    else s += `<path d="M41.5,104 L58.5,104 Q50,120 41.5,104 Z" fill="${INK}"/><ellipse cx="50" cy="111.6" rx="4.5" ry="2.4" fill="${BLUSH}" clip-path="url(#mouthClip)"/>`;
+    return s;
+  }
+
+  let lastFaceKey = "";
+  function drawFrame(now) {
+    const since = (now - state.popStart) / 1000;
+    const clock = now / 1000;
+    const mood = state.mood;
+    const m = motion(since, clock, mood);
+
+    el.pop.setAttribute("transform", `translate(80,196) scale(${popScale(since).toFixed(4)}) translate(-80,-196)`);
+    el.bottle.setAttribute("transform",
+      `translate(30,${(32 + m.dy).toFixed(2)}) rotate(${m.angle.toFixed(2)},50,131.2) translate(50,160) scale(${m.sx.toFixed(4)},${m.sy.toFixed(4)}) translate(-50,-160)`);
+
+    const amp = 160 * (0.006 + 0.016 * m.slosh);
+    el.waterRot.setAttribute("transform", `rotate(${m.tilt.toFixed(2)},50,80)`);
+    el.back.setAttribute("d", wave(71.3, amp, clock * 2.6 + 1.7, 75));
+    el.front.setAttribute("d", wave(73.6, amp * .85, clock * 3.6, 90));
+
+    const blink = (clock % 3.7) < .13;
+    const key = `${mood}|${m.yawning}|${blink}`;
+    if (key !== lastFaceKey) { el.face.innerHTML = faceSVG(mood, m.yawning, blink); lastFaceKey = key; }
+
+    // Morning sun
+    if (mood === "morning") {
+      const e = 1 - Math.pow(1 - Math.min(1, Math.max(0, since / 1.1)), 3);
+      el.sun.style.display = "";
+      el.sun.setAttribute("transform", `translate(128,${(54 + (1 - e) * 46).toFixed(2)})`);
+      el.sun.setAttribute("opacity", e.toFixed(3));
+      rays.forEach((r, i) => r.setAttribute("transform", `rotate(${(i * 45 + clock * 22) % 360})`));
+    } else el.sun.style.display = "none";
+
+    // Drops and sparkles during the wiggle
+    let splash = "";
+    if (mood === "excited") {
+      const k = (excitedPhase(since) - .42) / .85;
+      if (k > 0 && k < 1) {
+        const travel = k * 52;
+        for (const [dx, dy, size] of [[-1, -.75, 13], [.2, -1.2, 11], [1, -.7, 14]]) {
+          const x = 80 + dx * travel, y = 44 + dy * travel + k * k * 34;
+          splash += `<path d="${DROP}" fill="url(#dropG)" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke" opacity="${(1 - k * k).toFixed(3)}"
+                      transform="translate(${x.toFixed(2)},${y.toFixed(2)}) rotate(${dx * 35}) scale(${size}) translate(-.5,-.675)"/>`;
+        }
+        const sc = (Math.sin(Math.PI * k) * 1.1).toFixed(3);
+        splash += `<path d="${SPARK}" fill="#FFCA28" stroke="#fff" stroke-width="1.5" transform="translate(19.2,82.3) scale(${sc})"/>`;
+        splash += `<path d="${SPARK}" fill="#FFCA28" stroke="#fff" stroke-width="1.5" transform="translate(140.8,58.8) scale(${sc})"/>`;
+      }
+    }
+    el.splash.innerHTML = splash;
+  }
+
+  // ---------- The panel: same states and buttons as the app ----------
+  const DROP_ICON = (on) => `<svg viewBox="0 0 10 13"><path d="M5 .6C3.4 3 1.2 5.6 1.2 8.2a3.8 3.8 0 0 0 7.6 0C8.8 5.6 6.6 3 5 .6z"
+      fill="${on ? "#29B6F6" : "none"}" stroke="${on ? "#29B6F6" : "#B8BEC8"}" stroke-width="1.4"/></svg>`;
+  const BTN_DROP = `<svg viewBox="0 0 10 13"><path d="M5 .6C3.4 3 1.2 5.6 1.2 8.2a3.8 3.8 0 0 0 7.6 0C8.8 5.6 6.6 3 5 .6z" fill="currentColor"/></svg>`;
+  const UNDO = `<svg viewBox="0 0 14 14" style="width:13px;height:13px"><path d="M5 2.5L2 5.5l3 3M2.5 5.5h6a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  const state = { mood: "excited", sips: 3, popStart: performance.now(), open: true, canUndo: false, undo: null, nextMin: 45, lastLog: 0, sinceMin: 45 };
+  const panel = $("panel"), barIcon = $("barIcon"), hint = $("hint"), desk = $("desk");
+  let undoTimer;
+
+  const TEXT = {
+    excited: ["Take a sip!", () => "Your bottle misses you."],
+    morning: ["Good morning!", () => "Start the day with a glass of water."],
+    happy: ["Nice one!", () => "Next sip in 45 min"],
+    calm: ["All good", () => `Next sip in ${state.nextMin} min`],
+  };
+
+  function placePanel() {
+    const d = desk.getBoundingClientRect(), b = barIcon.getBoundingClientRect();
+    const center = b.left + b.width / 2 - d.left;
+    const left = Math.min(Math.max(center - 130, 10), d.width - 270);
+    panel.style.left = left + "px";
+    hint.style.left = Math.max(8, center - (hint.offsetWidth - 23)) + "px";
+  }
+
+  function render() {
+    const due = state.mood === "excited" || state.mood === "morning";
+    $("pHead").textContent = TEXT[state.mood][0];
+    $("pSub").textContent = TEXT[state.mood][1]();
+    const goal = 8;
+    $("pDrops").innerHTML = Array.from({ length: goal }, (_, i) => DROP_ICON(i < state.sips)).join("") +
+      (state.sips > goal ? `<span class="more-sips">+${state.sips - goal}</span>` : "");
+    let b = "";
+    if (due) b += `<button class="pill secondary" data-a="later">Later</button>`;
+    else if (state.canUndo) b += `<button class="pill secondary" data-a="undo">${UNDO} Undo</button>`;
+    b += `<button class="pill primary" data-a="drank">${BTN_DROP} I drank</button>`;
+    $("pButtons").innerHTML = b;
+    // "Last sip N min ago": hidden before the day's first sip and while cheering, like the app.
+    const since = $("pSince");
+    since.hidden = state.sips === 0 || state.mood === "happy";
+    since.querySelector("span").textContent = state.sinceMin < 1 ? "Last sip just now" : `Last sip ${state.sinceMin} min ago`;
+    barIcon.classList.toggle("due", due);
+    barIcon.classList.toggle("active", state.open);
+    panel.classList.toggle("closed", !state.open);
+    hint.classList.toggle("show", !state.open);
+    placePanel();
+  }
+
+  function pop() { state.popStart = performance.now(); }
+
+  function scenario(name) {
+    clearTimeout(undoTimer);
+    Object.assign(state, { open: true, canUndo: false, undo: null });
+    if (name === "reminder") Object.assign(state, { mood: "excited", sips: 3, sinceMin: 45 });
+    if (name === "morning") Object.assign(state, { mood: "morning", sips: 0 });
+    if (name === "after") { Object.assign(state, { mood: "happy", sips: 4, sinceMin: 0, canUndo: true, undo: { mood: "excited", sips: 3, sinceMin: 45 } }); armUndo(); }
+    if (name === "between") Object.assign(state, { mood: "calm", sips: 5, nextMin: 32, sinceMin: 13 });
+    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.s === name));
+    pop(); render();
+  }
+
+  function armUndo() {
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(() => { state.canUndo = false; state.mood = "calm"; state.nextMin = 45; render(); }, 6000);
+  }
+
+  $("pButtons").addEventListener("click", e => {
+    const a = e.target.closest("button")?.dataset.a;
+    if (a === "drank") {
+      const now = performance.now();
+      if (now - state.lastLog < 2000) return;   // a double-click counts once
+      state.lastLog = now;
+      state.undo = { mood: state.mood, sips: state.sips, sinceMin: state.sinceMin };
+      Object.assign(state, { mood: "happy", sips: state.sips + 1, canUndo: true, sinceMin: 0 });
+      armUndo(); pop(); render();
+    } else if (a === "undo" && state.undo) {
+      clearTimeout(undoTimer);
+      Object.assign(state, state.undo, { canUndo: false, undo: null, lastLog: 0 });
+      pop(); render();
+    } else if (a === "later") {
+      Object.assign(state, { mood: "calm", nextMin: 10, open: false });
+      render();
+    }
+    document.querySelectorAll(".chip").forEach(c => c.classList.remove("on"));
+  });
+
+  barIcon.addEventListener("click", () => { state.open = !state.open; if (state.open) pop(); render(); });
+  $("try").addEventListener("click", e => { const s = e.target.closest(".chip")?.dataset.s; if (s) scenario(s); });
+  addEventListener("resize", placePanel);
+
+  // Menu bar clock
+  const clockEl = $("clock");
+  const tick = () => { clockEl.textContent = new Date().toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" }).replace(",", ""); };
+  tick(); setInterval(tick, 15000);
+
+  // Animate only while the panel is open and on screen.
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(desk);
+  function loop(now) {
+    if (state.open && visible) drawFrame(reduceMotion ? state.popStart + 10000 : now);
+    requestAnimationFrame(loop);
+  }
+  render();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

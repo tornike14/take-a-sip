@@ -1,0 +1,28 @@
+# Take a Sip
+
+> Take a Sip is a free water reminder app for the Mac menu bar. A cartoon water bottle wiggles in the menu bar when it's time to drink and drops down a small panel with "Take a sip!" and an "I drank" button. It runs on macOS 14 Sonoma or later, on Apple silicon and Intel, and keeps your sips on your Mac.
+
+Made by Tornike Nizharadze, a software engineer. Version 1.2, released December 2026. Free, no account, no ads, no in-app purchases.
+
+## What it does
+
+- Reminds you to drink water every 20, 30, 45, 60 or 90 minutes (45 by default). "Later" snoozes for 10 minutes.
+- Says good morning: the first time you're back at your Mac in the morning, after at least 3 hours away, it shows a morning reminder for your first glass of the day.
+- Stays quiet while the Mac is locked, asleep or idle (5 minutes without keyboard or mouse input), and during quiet hours at night (11 PM to 7 AM by default, adjustable or off).
+- Counts sips for the day (goal of 8, the day starts at 4 AM), shows how long since your last sip, and has Undo for accidental taps.
+- Optional sound, and an option to open at login.
+- Privacy: no account, no ads. Settings and the daily sip count stay on the Mac. Once a day the app checks for updates and sends an anonymous ping (a random install ID, app version, macOS version, chip type) used to count users; it can be turned off in the menu.
+
+## Install
+
+1. Download TakeASip.dmg and open it.
+2. Drag Take a Sip onto the Applications folder in the window that opens.
+3. Open it from Applications. macOS asks once because it came from the internet; click Open. The app is signed with a Developer ID and notarized by Apple.
+
+The bottle then appears at the top right of the screen, in the menu bar.
+
+## Links
+
+- [Website](https://takeasip.pages.dev/): features, live demo, install steps and FAQ
+- [Download for Mac](https://takeasip.pages.dev/download/TakeASip.dmg): TakeASip.dmg, about 3 MB
+- [Maker on GitHub](https://github.com/tornike14)

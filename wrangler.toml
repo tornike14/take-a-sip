@@ -1,0 +1,9 @@
+# Cloudflare Pages project for takeasip.pages.dev: the site folder plus functions/api/ping.js.
+name = "takeasip"
+pages_build_output_dir = "site"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "takeasip"
+database_id = "dcca4dca-a800-4aed-bd5f-3264b381c268"
