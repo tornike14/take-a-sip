@@ -36,4 +36,5 @@ With a Developer ID Application certificate in the keychain and a notarytool pro
 - `icon/AppIcon.icon`: the app icon, built by `actool`.
 - `site/`: the landing page, served by Cloudflare Pages.
 - `functions/api/ping.js` and `db/schema.sql`: the daily ping, stored in Cloudflare D1.
+- `functions/download/[file].js`: serves the DMG and counts each download (day and country only).
 - `stats.sh`: how many people use it.

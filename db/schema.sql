@@ -9,3 +9,10 @@ CREATE TABLE IF NOT EXISTS pings (
   PRIMARY KEY (id, day)
 );
 CREATE INDEX IF NOT EXISTS pings_day ON pings(day);
+
+-- One row per DMG download from the website. No IP addresses, no cookies.
+CREATE TABLE IF NOT EXISTS downloads (
+  day     TEXT NOT NULL,   -- YYYY-MM-DD, UTC
+  country TEXT             -- two-letter country from Cloudflare, e.g. US
+);
+CREATE INDEX IF NOT EXISTS downloads_day ON downloads(day);

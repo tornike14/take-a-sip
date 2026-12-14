@@ -11,7 +11,7 @@ Made by Tornike Nizharadze, a software engineer. Version 1.3, released December 
 - Stays quiet while the Mac is locked, asleep or idle (5 minutes without keyboard or mouse input), and during quiet hours at night (11 PM to 7 AM by default, adjustable or off).
 - Counts sips for the day (goal of 8, the day starts at 4 AM), shows how long since your last sip, and has Undo for accidental taps.
 - Optional sound, and an option to open at login.
-- Privacy: no account, no ads. Settings and the daily sip count stay on the Mac. Once a day the app checks for updates and sends an anonymous ping (a random install ID, app version, macOS version, chip type) used to count users; it can be turned off in the menu.
+- Privacy: no account, no ads. Settings and the daily sip count stay on the Mac. Once a day the app checks for updates and sends an anonymous ping (a random install ID, app version, macOS version, chip type) used to count users; it can be turned off in the menu. The website counts downloads by day and country, with no IP address and no cookies.
 
 ## Install
 
